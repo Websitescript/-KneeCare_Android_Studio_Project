@@ -1,29 +1,22 @@
 # KneeCare Android App
 
-A simple native Android knee-rehabilitation tracker.
+A native Android knee-rehabilitation tracker (v2.0), redesigned for Samsung One UI and realme UI.
+
+- Dot-ring progress (one dot per exercise), tap-to-expand exercise cards
+- Floating dark pill navigation: Today, Check-in, History
+- Pain dot scale, swelling toggle, notes, 7-day chart, streak
+- Light and dark themes follow the phone setting; edge-to-edge, gesture-nav friendly
+- Auto-saves as you go; data stays on the device
+- Same package id (`com.kneecare.tracker`) and same saved-data format as v1
 
 ## Build an APK with GitHub Actions
 
-1. Create a new repository on GitHub.
-2. Upload the contents of this project ZIP to the repository root (the `.github` folder must also be uploaded).
-3. Commit and push to the `main` or `master` branch.
-4. Open the repository's **Actions** tab.
-5. Select **Build KneeCare Android APK** and open the latest successful run.
-6. Under **Artifacts**, download `KneeCare-debug-apk`.
-7. Extract the downloaded artifact ZIP. It contains `app-debug.apk`.
-8. Transfer the APK to your Android phone and install it. You may need to allow installation from that file manager/browser.
+1. Create a repository and upload the contents of this ZIP to its root (include the `.github` and `keystore` folders).
+2. Push to `main`. Open **Actions** > **Build KneeCare Android APK** > latest run.
+3. Download the `KneeCare-debug-apk` artifact, extract it, install `app-debug.apk`.
 
-You can also run the workflow manually using **Actions → Build KneeCare Android APK → Run workflow**.
-
-## Build configuration
-
-- Android Gradle Plugin: 8.7.3
-- Gradle: 8.9 (installed by the workflow)
-- Java: 17
-- Minimum Android version: Android 6.0 (API 23)
-- Output: `app/build/outputs/apk/debug/app-debug.apk`
-
-This workflow creates a **debug APK** for personal testing, not a signed release for Google Play. For Play Store distribution, configure a release signing key using GitHub Secrets and add a release build/signing workflow.
+Builds are signed with the fixed key in `keystore/debug.keystore`, so every new build installs over the previous one as an update.
+(An APK built from the old v1 project used a different random key, so the first install may need the old app uninstalled.)
 
 ## Notes
 
