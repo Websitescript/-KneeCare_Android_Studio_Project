@@ -1,23 +1,17 @@
-# KneeCare Android App
+# KneeCare (new app)
 
-A native Android knee-rehabilitation tracker (v2.0), redesigned for Samsung One UI and realme UI.
+A knee-rehabilitation tracker, built from scratch (package `com.kneecare.rehab`).
 
-- Dot-ring progress (one dot per exercise), tap-to-expand exercise cards
-- Floating dark pill navigation: Today, Check-in, History
-- Pain dot scale, swelling toggle, notes, 7-day chart, streak
-- Light and dark themes follow the phone setting; edge-to-edge, gesture-nav friendly
-- Auto-saves as you go; data stays on the device
-- Same package id (`com.kneecare.tracker`) and same saved-data format as v1
+- Home: progress ring, pain, swelling, Morning/Evening session, 30-day chart
+- Exercises: 15 exercises with illustrations, instructions, targets and tips
+- Daily Tracker: date picker, checklist, pain (0-10), swelling, notes, Save Session
+- Progress: 7 days / 30 days / all time, streaks, completion and pain trends
+- More: history, reminders (morning/evening), theme, export, privacy
+- Light, dark or system theme. Data stays on the phone.
 
-## Build an APK with GitHub Actions
+## Build with GitHub Actions
+1. Upload the contents of this ZIP to the root of a GitHub repository (keep `.github` and `keystore`).
+2. Push to `main`, open Actions > Build KneeCare APK, download the `KneeCare-apk` artifact.
+3. Install `app-debug.apk`. Later builds install over it as updates.
 
-1. Create a repository and upload the contents of this ZIP to its root (include the `.github` and `keystore` folders).
-2. Push to `main`. Open **Actions** > **Build KneeCare Android APK** > latest run.
-3. Download the `KneeCare-debug-apk` artifact, extract it, install `app-debug.apk`.
-
-Builds are signed with the fixed key in `keystore/debug.keystore`, so every new build installs over the previous one as an update.
-(An APK built from the old v1 project used a different random key, so the first install may need the old app uninstalled.)
-
-## Notes
-
-Exercise targets shown in the app are general tracker prompts. Follow your physiotherapist's prescribed exercises, repetitions and progression. Stop and seek clinical advice if symptoms worsen.
+It uses a new package id, so it installs alongside the earlier KneeCare builds. Uninstall the old ones if you don't need them.

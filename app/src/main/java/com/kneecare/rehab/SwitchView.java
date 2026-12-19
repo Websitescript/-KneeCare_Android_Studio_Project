@@ -1,4 +1,4 @@
-package com.kneecare.tracker;
+package com.kneecare.rehab;
 
 import android.animation.ValueAnimator;
 import android.content.Context;
@@ -25,13 +25,14 @@ class SwitchView extends View {
     }
 
     void setListener(Listener l) { listener = l; }
+    boolean isOn() { return on; }
 
     void set(boolean v, boolean animate) {
         on = v;
-        float target = v ? 1f : 0f;
-        if (!animate) { pos = target; invalidate(); return; }
-        ValueAnimator a = ValueAnimator.ofFloat(pos, target);
-        a.setDuration(260); a.setInterpolator(new OvershootInterpolator(1.6f));
+        float t = v ? 1f : 0f;
+        if (!animate) { pos = t; invalidate(); return; }
+        ValueAnimator a = ValueAnimator.ofFloat(pos, t);
+        a.setDuration(240); a.setInterpolator(new OvershootInterpolator(1.4f));
         a.addUpdateListener(x -> { pos = (Float) x.getAnimatedValue(); invalidate(); });
         a.start();
     }
@@ -40,25 +41,15 @@ class SwitchView extends View {
         float d = getResources().getDisplayMetrics().density;
         float w = getWidth(), h = getHeight();
         float t = Math.max(0f, Math.min(1f, pos));
-        int off = p.night ? 0xFF3A3A3A : 0xFFD0D0D0;
-        paint.setColor(blend(off, p.accent, t));
+        paint.setColor(Pal.blend(p.night ? 0xFF3A4A66 : 0xFFC5D2E3, p.blue, t));
         rect.set(0, 0, w, h);
         c.drawRoundRect(rect, h / 2, h / 2, paint);
-        float r = h / 2 - 3 * d;
-        float x = h / 2 + (w - h) * pos;
         paint.setColor(0xFFFFFFFF);
-        c.drawCircle(x, h / 2, r, paint);
-    }
-
-    private static int blend(int a, int b, float t) {
-        int r = (int) (((a >> 16) & 255) * (1 - t) + ((b >> 16) & 255) * t);
-        int g = (int) (((a >> 8) & 255) * (1 - t) + ((b >> 8) & 255) * t);
-        int bl = (int) ((a & 255) * (1 - t) + (b & 255) * t);
-        return 0xFF000000 | (r << 16) | (g << 8) | bl;
+        c.drawCircle(h / 2 + (w - h) * pos, h / 2, h / 2 - 3 * d, paint);
     }
 
     @Override protected void onMeasure(int w, int h) {
         float d = getResources().getDisplayMetrics().density;
-        setMeasuredDimension((int) (52 * d), (int) (30 * d));
+        setMeasuredDimension((int) (50 * d), (int) (30 * d));
     }
 }
